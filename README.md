@@ -6,13 +6,13 @@
 
 | 通知 | 找课 | 我的 · 校园服务 |
 | :---: | :---: | :---: |
-| ![按来源筛选和搜索通知](docs/screens/notices.png) | ![查教学班和监视任务](docs/screens/courses.png) | ![付款码、卡充值和热水](docs/screens/services.png) |
+| ![按来源筛选和搜索通知](docs/screens/notices.png) | ![查教学班和监视任务](docs/screens/courses.png) | ![付款码、卡充值和热水](docs/screens/campus-services.png) |
 
 | 选择周次 | 二课 | 切换通知来源 |
 | :---: | :---: | :---: |
-| ![课表周次选择](docs/screens/week.png) | ![二课进度和报名结果](docs/screens/activities.png) | ![通知来源面板](docs/screens/sources.png) |
+| ![课表周次选择](docs/screens/week-picker.png) | ![二课进度和报名结果](docs/screens/activities.png) | ![通知来源面板](docs/screens/sources.png) |
 
-*以上为 Android 1.3.8 真机界面。灰条遮住了个人数据和校内内容。点图可放大。*
+*以上为 Android 1.3.8 真机界面。仅展示界面，灰条用于遮挡数据。点图可放大。*
 
 面向嘉兴大学学生，基于[时光课表](https://github.com/ShiGuangSchedule/shiguangschedule)开发，由个人维护，与学校、微信及校园服务商无隶属关系。
 
