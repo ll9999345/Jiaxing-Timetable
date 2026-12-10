@@ -114,6 +114,21 @@ public final class VerificationRunner extends Instrumentation {
             check("com.tencent.mm.action.WX_SHORTCUT".equals(targets.get(0).getAction()),"mini shortcut");
             check("com.tencent.mm.action.BIZSHORTCUT".equals(targets.get(1).getAction()),"school account");
             for(Intent t:targets)check("com.tencent.mm".equals(t.getPackage()) && t.getData()==null,"only WeChat");
+            com.xingheyuzhuan.shiguangschedule.ui.campus.CardAction shower=com.xingheyuzhuan.shiguangschedule.ui.campus.CardAction.WATER;
+            Intent water=wallet.shortcutIntent(c,shower);
+            check(!water.getAction().equals(code.getAction()) && !water.getAction().equals(topup.getAction()) && water.getExtras()==null,"independent water shortcut");
+            check(!com.xingheyuzhuan.shiguangschedule.RechargeEntryService.Companion.arm(shower),"water never arms menu assistance");
+            com.xingheyuzhuan.shiguangschedule.WechatRoutes wx=com.xingheyuzhuan.shiguangschedule.WechatRoutes.INSTANCE;
+            org.json.JSONObject waterData=new org.json.JSONObject().put("water",new org.json.JSONObject(routes.getJSONObject("mini").toString()));
+            Intent showerTarget=wx.parseWater(waterData);
+            check("com.tencent.mm".equals(showerTarget.getPackage()) && "com.tencent.mm.action.WX_SHORTCUT".equals(showerTarget.getAction()) && showerTarget.getData()==null,"water opens only WeChat");
+            boolean wrongRoute=false;
+            try{wx.parseWater(routes);}catch(IllegalArgumentException expected){wrongRoute=true;}
+            check(wrongRoute,"water rejects card payload");
+            waterData.getJSONObject("water").put("amount",30);
+            boolean extraField=false;
+            try{wx.parseWater(waterData);}catch(IllegalArgumentException expected){extraField=true;}
+            check(extraField,"water rejects extra fields");
             routes.getJSONObject("biz").put("amount",30);
             boolean refused=false;
             try{com.xingheyuzhuan.shiguangschedule.WechatRoutes.INSTANCE.parse(routes);}catch(IllegalArgumentException expected){refused=true;}

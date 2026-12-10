@@ -98,7 +98,7 @@ private val shortcuts = listOf(
     Shortcut("成绩", "分数 学分 绩点 GPA", Destination.CampusGrades),
     Shortcut("二课", "第二课堂 活动 报名 监视 未读", Destination.Erke),
     Shortcut("抢课", "选课 找课 教学班 监视", Destination.CourseGrab),
-    Shortcut("我的", "校园卡 充值 付款码 账号 同步 设置", Destination.Settings),
+    Shortcut("我的", "校园服务 校园卡 充值 付款码 洗澡 热水 淋浴 趣智校园 正蓝 账号 同步 设置", Destination.Settings),
     Shortcut("导入课表", "教务 导入 学校", Destination.SchoolSelectionListScreen),
     Shortcut("管理课表", "切换 学期", Destination.ManageCourseTables),
     Shortcut("管理课程", "编辑 科目", Destination.CourseManagementList),

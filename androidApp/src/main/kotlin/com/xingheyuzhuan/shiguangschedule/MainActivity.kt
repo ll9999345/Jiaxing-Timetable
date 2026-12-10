@@ -55,6 +55,7 @@ class MainActivity : ErkeHost() {
                 pin = if (getSystemService(android.content.pm.ShortcutManager::class.java).isRequestPinShortcutSupported)
                     ({ action -> CampusWallet.pin(this, action) }) else null,
                 configure = { CampusWallet.configure(this) },
+                configureWater = { CampusWallet.configureWater(this) },
                 tile = { PaymentTile.offer(this, it) },
                 quickRecharge = connected && optedIn && android.os.Build.VERSION.SDK_INT>=34,
                 help = { CampusWallet.help(this) }

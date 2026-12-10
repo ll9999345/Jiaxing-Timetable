@@ -20,6 +20,7 @@ import android.os.SystemClock
 import android.widget.Toast
 import com.xingheyuzhuan.shiguangschedule.ui.campus.CardAction
 import java.security.MessageDigest
+import com.xingheyuzhuan.shiguangschedule.WechatRoutes.Link
 
 internal object CampusWallet {
     const val issuer = WechatRoutes.wx
@@ -86,33 +87,42 @@ internal object CampusWallet {
             .setPositiveButton("直达设置") { _, _ ->
                 runCatching { activity.startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
                     .onFailure { message(activity, "请在无障碍设置的已下载应用中找「课表 · 校园卡直达」") }
-            }.setNeutralButton("连接微信入口") { _, _ -> pair(activity) }
+            }.setNeutralButton("连接微信入口") { _, _ -> pair(activity, Link.CARD) }
             .setNegativeButton("关闭",null).show()
     }
 
-    private fun pair(a: Activity) {
-        AlertDialog.Builder(a).setTitle("连接本机微信")
-            .setMessage("先从微信把「校园e码通」和「嘉兴大学校园卡」添加到桌面。点准备连接后，在已连接的电脑运行 tools/link-wechat.py。只需配置一次。快捷方式加密保存在本机。")
+    fun configureWater(activity: Activity) = pair(activity, Link.WATER)
+
+    private fun pair(a: Activity, link: Link) {
+        val water = link == Link.WATER
+        val linked = WechatRoutes.linked(a, link)
+        val name = if (water) "洗澡热水" else "校园卡"
+        val source = if (water) "「趣智校园」" else "「校园e码通」和「嘉兴大学校园卡」"
+        val command = "python3 tools/link-wechat.py" + if (water) " --water" else ""
+        val status = if (linked) "已保存本机入口。需要更新时可重新连接。\n\n" else ""
+        AlertDialog.Builder(a).setTitle(name + " · 微信")
+            .setMessage(status + "从微信将" + source + "添加到桌面。点下方按钮后，在连接手机的电脑运行\n\n" +
+                command + "\n\n入口加密保存在本机。" + if (water) "打开后由你选择设备并确认用水。" else "")
             .setPositiveButton("准备连接") { _, _ ->
                 Thread {
-                    val ready=runCatching { WechatRoutes.prepare(a) }.isSuccess
+                    val ready=runCatching { WechatRoutes.prepare(a, link) }.isSuccess
                     a.runOnUiThread {
                         if(a.isFinishing || a.isDestroyed) return@runOnUiThread
                         if(!ready) message(a,"无法准备连接，请重试")
                         else AlertDialog.Builder(a).setTitle("等待本机入口")
-                            .setMessage("请在电脑运行连接脚本，提示已送达后再点完成。只连接你本人创建的两个微信入口。")
+                            .setMessage("在电脑运行\n\n" + command + "\n\n提示已送达后，点「完成连接」。")
                             .setPositiveButton("完成连接"){_,_->
                                 Thread {
-                                    val ok=runCatching { RecentRecharge.clear(a); WechatRoutes.import(a) }.isSuccess
-                                    a.runOnUiThread { message(a,if(ok)"校园卡已连接" else "入口未送达或不匹配，请重新连接") }
+                                    val ok=runCatching { WechatRoutes.import(a, link); if (!water) RecentRecharge.clear(a) }.isSuccess
+                                    a.runOnUiThread { message(a,if(ok)name + "已连接" else "入口未送达或不匹配，请重新连接") }
                                 }.start()
                             }.setNegativeButton("取消",null).show()
                     }
                 }.start()
             }.apply {
-                if(WechatRoutes.linked(a))setNeutralButton("解除连接") { _,_ ->
-                    AlertDialog.Builder(a).setMessage("移除课表保存的两个入口？微信和校园卡不受影响。")
-                        .setPositiveButton("移除"){_,_-> RecentRecharge.clear(a);WechatRoutes.forget(a); message(a,"已移除") }
+                if(linked)setNeutralButton("解除连接") { _,_ ->
+                    AlertDialog.Builder(a).setMessage("解除「" + name + "」的本机连接？微信和其他入口不受影响。")
+                        .setPositiveButton("移除"){_,_-> WechatRoutes.forget(a, link); if (!water) RecentRecharge.clear(a); message(a,"已移除") }
                         .setNegativeButton("取消",null).show()
                 }
             }.setNegativeButton("取消",null).show()
@@ -120,21 +130,34 @@ internal object CampusWallet {
 
     fun open(activity: Activity, action: CardAction): Boolean {
         if (activity.getSystemService(KeyguardManager::class.java).isDeviceLocked) {
-            message(activity, "请解锁后再打开校园卡")
+            message(activity, "请解锁后再打开校园服务")
             return true
         }
         val now=SystemClock.elapsedRealtime()
         if(now-lastLaunch<500)return true
         lastLaunch=now
         RechargeEntryService.cancel()
+        val water = action == CardAction.WATER
         if(!trusted(activity)){
+            if (water) {
+                message(activity, "请安装官方微信，在微信中搜索「趣智校园」")
+                return true
+            }
             help(activity,"未找到可验证的微信，请在微信中搜索「嘉兴大学校园卡」。")
             return false
         }
         val target=runCatching { WechatRoutes.intent(activity,action) }.getOrNull()
         if(target==null){
+            if (water) {
+                if (activity is CardShortcutActivity) {
+                    message(activity, "请先在课表的「我的」点「热水」连接趣智校园")
+                    return true
+                }
+                configureWater(activity)
+                return false
+            }
             AlertDialog.Builder(activity).setTitle("连接微信校园卡")
-                .setMessage("请在「我的 → 校园卡 → 设置」连接本机入口。也可在微信搜索「嘉兴大学校园卡」，点消费码或校园服务。")
+                .setMessage("请在「我的 → 校园服务 → 设置 → 微信校园卡」连接本机入口。也可在微信搜索「嘉兴大学校园卡」，点消费码或校园服务。")
                 .setPositiveButton("打开微信"){_,_-> activity.packageManager.getLaunchIntentForPackage(issuer)?.let { activity.startActivity(it) } }
                 .setNegativeButton("关闭",null)
                 .setOnDismissListener { if(activity is CardShortcutActivity)activity.finish() }.show()
@@ -143,12 +166,16 @@ internal object CampusWallet {
         return try {
             if(action==CardAction.RECHARGE && RechargeEntryService.resumeIfRecent(activity))return true
             if(action==CardAction.RECHARGE)RecentRecharge.clear(activity)
-            RechargeEntryService.arm(action)
+            if (!water) RechargeEntryService.arm(action)
             target.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
             activity.startActivity(target, android.app.ActivityOptions.makeCustomAnimation(activity,0,0).toBundle())
             true
         } catch (_: RuntimeException) {
             RechargeEntryService.cancel()
+            if (water) {
+                message(activity, "请在微信搜索「趣智校园」，或在校园服务设置中重新连接热水")
+                return true
+            }
             help(activity,"微信入口不可用，请在「我的」重新连接。")
             false
         }
@@ -167,10 +194,14 @@ internal object CampusWallet {
     }
 
     private fun shortcut(c: Context, action: CardAction): ShortcutInfo {
-        val icon = if (action == CardAction.CODE) R.drawable.wallet_code else R.drawable.wallet_recharge
+        val icon = when (action) {
+            CardAction.CODE -> R.drawable.wallet_code
+            CardAction.RECHARGE -> R.drawable.wallet_recharge
+            CardAction.WATER -> R.drawable.wallet_water
+        }
         return ShortcutInfo.Builder(c, "campus_card_" + action.name)
             .setShortLabel(action.title)
-            .setLongLabel("校园卡 · " + action.title)
+            .setLongLabel(if (action == CardAction.WATER) "洗澡热水" else "校园卡 · " + action.title)
             .setIcon(Icon.createWithResource(c, icon))
             .setActivity(android.content.ComponentName(c, MainActivity::class.java))
             .setIntent(shortcutIntent(c,action).putExtra("launcher",true))
@@ -188,6 +219,7 @@ internal object CampusWallet {
             manager.updateShortcuts(desired)
             manager.addDynamicShortcuts(desired)
         }
+        if(WechatRoutes.linked(c, Link.WATER))runCatching { WechatRoutes.intent(c,CardAction.WATER) }
         if(WechatRoutes.linked(c))runCatching { WechatRoutes.intent(c,CardAction.CODE) }
     }
 
@@ -195,7 +227,7 @@ internal object CampusWallet {
         val offered = runCatching {
             c.getSystemService(ShortcutManager::class.java).requestPinShortcut(shortcut(c, action), null)
         }.getOrDefault(false)
-        if (!offered) message(c, "桌面暂不支持固定，可长按「课表」选择校园卡功能")
+        if (!offered) message(c, "桌面暂不支持固定，可长按「课表」选择校园服务")
     }
 }
 

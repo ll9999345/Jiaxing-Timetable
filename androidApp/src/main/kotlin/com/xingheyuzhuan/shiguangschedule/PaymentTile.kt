@@ -16,6 +16,10 @@ class RechargeTile : PaymentTile() {
     override val action = CardAction.RECHARGE
 }
 
+class WaterTile : PaymentTile() {
+    override val action = CardAction.WATER
+}
+
 open class PaymentTile : TileService() {
     protected open val action = CardAction.CODE
 
@@ -33,7 +37,7 @@ open class PaymentTile : TileService() {
     private fun openCard() {
         val target = CampusWallet.shortcutIntent(this,action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         if (Build.VERSION.SDK_INT >= 34) {
-            val request = PendingIntent.getActivity(this, if (action == CardAction.CODE) 83110 else 83111, target, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+            val request = PendingIntent.getActivity(this, 83110 + action.ordinal, target, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             startActivityAndCollapse(request)
         } else openBeforeAndroid14(target)
     }
@@ -49,10 +53,11 @@ open class PaymentTile : TileService() {
 
     companion object {
         fun offer(activity: Activity, action: CardAction) {
-            val payment = action == CardAction.CODE
-            val label = if (payment) "校园付款码" else "校园卡充值"
-            val type = if (payment) PaymentTile::class.java else RechargeTile::class.java
-            val icon = if (payment) R.drawable.tile_code else R.drawable.tile_recharge
+            val (label, type, icon) = when (action) {
+                CardAction.CODE -> Triple("校园付款码", PaymentTile::class.java, R.drawable.tile_code)
+                CardAction.RECHARGE -> Triple("校园卡充值", RechargeTile::class.java, R.drawable.tile_recharge)
+                CardAction.WATER -> Triple("洗澡热水", WaterTile::class.java, R.drawable.tile_water)
+            }
             fun message(s: String) = Toast.makeText(activity, s, Toast.LENGTH_SHORT).show()
             fun manual() = message("下拉快捷面板，点编辑，添加「" + label + "」")
             if (Build.VERSION.SDK_INT < 33) return manual()

@@ -24,8 +24,8 @@ android {
         applicationId = if (qa) "cn.local.jiaxing.timetable.qa" else "cn.local.jiaxing.timetable"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 35
-        versionName = "1.3.7"
+        versionCode = 36
+        versionName = "1.3.8"
         if (xmutBuild) versionName = "0.1.0-xmut-preview"
         buildConfigField("boolean", "XMUT", xmutBuild.toString())
         manifestPlaceholders["campusLabel"] = if (qa) "课表验证" else "课表"

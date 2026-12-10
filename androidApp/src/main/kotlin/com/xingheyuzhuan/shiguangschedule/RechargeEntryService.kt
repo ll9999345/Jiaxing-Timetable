@@ -18,7 +18,7 @@ class RechargeEntryService : AccessibilityService() {
         private const val NAVIGATION_MS=12000L
         val connected=MutableStateFlow(false)
         private var instance:RechargeEntryService?=null
-        fun arm(action:CardAction)=instance?.begin(action) ?: false
+        fun arm(action:CardAction) = action != CardAction.WATER && (instance?.begin(action) ?: false)
         val optedIn=MutableStateFlow(false)
         fun resumeIfRecent(activity:android.app.Activity):Boolean {
             val service=instance ?: return false
