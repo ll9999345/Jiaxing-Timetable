@@ -1,0 +1,8 @@
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/recharge_service_description"
+    android:packageNames="com.tencent.mm"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:notificationTimeout="60"
+    android:accessibilityFlags="flagReportViewIds"
+    android:canTakeScreenshot="true" android:canPerformGestures="true" android:canRetrieveWindowContent="true" />

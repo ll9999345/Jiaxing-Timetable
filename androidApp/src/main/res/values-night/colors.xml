@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="loading_text_color">#FFFFFFFF</color>
+    <color name="widget_bg">#141218</color>
+    <color name="widget_text_primary">#F2F2F7</color>
+    <color name="widget_text_secondary">#AEA9AF</color>
+    <color name="widget_text_hint">#8E8E93</color>
+    <color name="widget_divider">#2C2C2E</color>
+</resources>

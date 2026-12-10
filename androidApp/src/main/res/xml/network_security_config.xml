@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <!-- The optional personal server accepts user-selected LAN addresses.
+         Android domain rules cannot express private IP ranges. Api.normalize
+         checks each request and refuses redirects. School credentials require TLS. -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">zjxu.edu.cn</domain>
+        <domain includeSubdomains="true">ntfy.sh</domain>
+        <domain includeSubdomains="true">xiaofubao.com</domain>
+    </domain-config>
+</network-security-config>

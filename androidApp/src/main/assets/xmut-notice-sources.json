@@ -1,0 +1,121 @@
+[
+  {
+    "name": "教务处",
+    "url": "https://jwc.xmut.edu.cn/index/tzgg/jxyx.htm",
+    "extra_paths": [
+      "index/tzgg/xwgl.htm",
+      "index/tzgg/sjjx.htm",
+      "index/tzgg/jyjg.htm"
+    ],
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "机械与汽车工程学院",
+    "url": "https://jx.xmut.edu.cn/xsgz/xgtzgs.htm",
+    "scope": "",
+    "require_date": false
+  },
+  {
+    "name": "材料科学与工程学院",
+    "url": "https://mse.xmut.edu.cn/index/tzgg.htm",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "电气工程与自动化学院",
+    "url": "https://eea.xmut.edu.cn/xyxx/tzgg.htm",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "光电与通信工程学院",
+    "url": "https://oec.xmut.edu.cn/",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "计算机与信息工程学院",
+    "url": "https://cs.xmut.edu.cn/index/tzgg.htm",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "土木工程与建筑学院",
+    "url": "https://tj.xmut.edu.cn/",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "环境科学与工程学院",
+    "url": "https://dee.xmut.edu.cn/",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "人工智能学院",
+    "url": "https://ai.xmut.edu.cn/",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "经济与管理学院（海峡商贸学院）",
+    "url": "https://jgxy.xmut.edu.cn/index/tzgg.htm",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "文化产业与旅游学院",
+    "url": "https://wcxy.xmut.edu.cn/xydt/tzgg.htm",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "设计艺术学院",
+    "url": "https://art.xmut.edu.cn/",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "影视与传播学院",
+    "url": "https://sftc.xmut.edu.cn/",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "数学与统计学院",
+    "url": "https://yysx.xmut.edu.cn/",
+    "scope": "",
+    "require_date": false
+  },
+  {
+    "name": "外国语学院",
+    "url": "https://fld.xmut.edu.cn/xydt/tztg.htm",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "马克思主义学院",
+    "url": "https://mks.xmut.edu.cn/index/tzgg.htm",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "体育部",
+    "url": "https://ty.xmut.edu.cn/",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "继续教育学院",
+    "url": "https://cj.xmut.edu.cn/gdxljxjy/crjy/tzgg.htm",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "国际教育学院",
+    "url": "https://cis.xmut.edu.cn/index/tzgg.htm",
+    "scope": "",
+    "require_date": true
+  }
+]

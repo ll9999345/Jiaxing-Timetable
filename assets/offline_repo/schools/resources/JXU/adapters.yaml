@@ -1,0 +1,8 @@
+adapters:
+  - adapter_id: "JXU_ZF"
+    adapter_name: "嘉兴大学正方教务（V-7.2.7）"
+    category: "BACHELOR_AND_ASSOCIATE"
+    asset_js_path: "JXU_ZF.js"
+    import_url: "http://jwzx.zjxu.edu.cn/jwglxt/"
+    maintainer: "本地个人定制"
+    description: "登录后进入“信息查询 → 个人课表查询”，选择学年和学期并点击查询，确认课表显示后再点击“一键导入”。"

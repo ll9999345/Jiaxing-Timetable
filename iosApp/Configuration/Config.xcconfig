@@ -1,0 +1,8 @@
+// 由 Xcode 的 Signing & Capabilities 自动填入开发团队，不把个人 Team ID 写进仓库。
+TEAM_ID=
+
+PRODUCT_NAME=课表
+PRODUCT_BUNDLE_IDENTIFIER=org.example.jiaxing.timetable.ios
+
+CURRENT_PROJECT_VERSION=1
+MARKETING_VERSION=0.1.0

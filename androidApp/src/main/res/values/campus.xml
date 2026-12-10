@@ -1,0 +1,6 @@
+<resources>
+    <string name="campus_page_loading">正在加载学校页面 · %1$s</string>
+    <string name="campus_moving">课表正在迁移本机数据\n原应用和记录仍保留。</string>
+    <string name="academic_account_hint">%1$s教务账号和密码只加密保存在这台手机。登录失效时在本机识别验证码并续登，无需电脑。%2$s</string>
+    <string name="personal_service_hint">优先使用 HTTPS。局域网 HTTP 未加密，仅在可信网络使用。密钥加密保存在本机。更换地址请重新输入密钥，切换后会保留已有课表。</string>
+</resources>

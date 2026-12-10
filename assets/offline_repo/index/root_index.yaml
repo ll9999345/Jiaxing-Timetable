@@ -1,0 +1,9 @@
+schools:
+  - id: "JXU"
+    name: "嘉兴大学"
+    initial: "J"
+    resource_folder: "JXU"
+  - id: "XMUT"
+    name: "厦门理工学院"
+    initial: "X"
+    resource_folder: "XMUT"

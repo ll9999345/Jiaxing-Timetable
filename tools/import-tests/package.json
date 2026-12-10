@@ -1,0 +1,9 @@
+{
+  "name": "jiaxing-import-regression",
+  "private": true,
+  "scripts": {
+    "test": "node --test adapter.test.cjs xmut-adapter.test.cjs xmut-records.test.cjs school-index.test.cjs && TIMETABLE_ADAPTER_PATH=../../assets/offline_repo/schools/resources/XMUT/XMUT_ZF.js node --test adapter.test.cjs",
+    "test:browser": "node --test browser-adapter.test.cjs browser-api.test.cjs"
+  },
+  "devDependencies": { "linkedom": "0.18.12" }
+}

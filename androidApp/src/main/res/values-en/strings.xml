@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_no_courses_today">No courses today</string>
+    <string name="label_teacher">Instructor</string>
+    <string name="label_position">Location</string>
+    <string name="title_current_week">Week %1$s</string>
+    <string name="title_vacation">On vacation</string>
+    <string-array name="week_days_full_names">
+        <item>Monday</item>
+        <item>Tuesday</item>
+        <item>Wednesday</item>
+        <item>Thursday</item>
+        <item>Friday</item>
+        <item>Saturday</item>
+        <item>Sunday</item>
+    </string-array>
+    <string name="notification_title_course_alert">Class reminder</string>
+    <string name="notification_live_status_preparing">Pre-class</string>
+    <string name="notification_unknown_course">Unknown Course</string>
+    <string name="notification_unknown_position">Unknown Location</string>
+    <string name="widget_name_tiny">Tiny 2x1</string>
+    <string name="widget_name_compact">Compact 2x2</string>
+    <string name="widget_name_double_days">Recent Days 4x2</string>
+    <string name="widget_name_list_vertical">Vertical Course List 4xN</string>
+    <string name="widget_tomorrow_course_preview">Tomorrow</string>
+    <string name="widget_today_courses_finished">Today\'s classes ended.</string>
+    <string name="widget_vacation_expecting">Looking forward to new semester</string>
+    <plurals name="widget_remaining_courses_format_today">
+        <item quantity="one">%1$d course left today</item>
+        <item quantity="other">%1$d courses left today</item>
+    </plurals>
+    <plurals name="widget_remaining_courses_format_tomorrow">
+        <item quantity="one">%1$d course tomorrow</item>
+        <item quantity="other">%1$d courses tomorrow</item>
+    </plurals>
+    <string name="widget_title_today">Today</string>
+    <string name="widget_title_tomorrow">Tomorrow</string>
+    <plurals name="widget_course_total_count">
+        <item quantity="one">%1$d total</item>
+        <item quantity="other">%1$d total</item>
+    </plurals>
+    <string name="item_course_reminder">Course reminders</string>
+    <string name="action_close">Close</string>
+    <string name="status_current_week_format">Week %1$d</string>
+    <string name="text_no_course">No courses</string>
+    <plurals name="widget_course_remaining_count">
+        <item quantity="one">%1$d left</item>
+        <item quantity="other">%1$d left</item>
+    </plurals>
+    <string name="widget_loading_courses">Loading classes…</string>
+</resources>

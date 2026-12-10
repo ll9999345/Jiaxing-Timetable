@@ -1,0 +1,10 @@
+{
+  "project": "https://github.com/sml2h3/ddddocr",
+  "package_version": "1.5.6",
+  "original_model": "common.onnx",
+  "sha256": "33b5cd351ee94e73a6bf8fa18c415ed8b819b3ffd342e267c30d8ad8334e34e8",
+  "charset_size": 8210,
+  "trained_by_this_project": false,
+  "runtime": "ONNX Runtime Android 1.32.0",
+  "git_blob_sha": "3f215d86742d5bbc6269939befddcf175a36b041"
+}

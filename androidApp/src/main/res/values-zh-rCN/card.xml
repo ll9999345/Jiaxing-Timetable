@@ -1,0 +1,3 @@
+<resources>
+    <string name="recharge_service_description">仅在开启菜单识别并点击校园卡后，短暂读取目标微信窗口画面，在本机匹配菜单并模拟点击。画面不保存、不上传。不会输入金额或确认交易。</string>
+</resources>

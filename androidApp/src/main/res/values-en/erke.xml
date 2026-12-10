@@ -1,0 +1,3 @@
+<resources>
+    <string name="reader_description">Reads only the second classroom page while WeChat is in front. In other windows it checks only the package and window type to stop capture. Each capture requires permission. The reader checks the page title and school domain locally, excludes passwords and input fields, and never clicks, registers, cancels or checks in. It does not send data or save screenshots. Pausing stops reading and capture.</string>
+</resources>

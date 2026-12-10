@@ -1,0 +1,133 @@
+[
+  {
+    "name": "教务处",
+    "url": "https://jwc.zjxu.edu.cn/",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "经济学院",
+    "url": "https://jjxy.zjxu.edu.cn/",
+    "scope": "header_notice",
+    "require_date": true
+  },
+  {
+    "name": "商学院",
+    "url": "https://sxy.zjxu.edu.cn/tzgg/qbtz.htm",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "马克思主义学院（中共党史党建学院）",
+    "url": "https://mkszyxy.zjxu.edu.cn/tzgg.htm",
+    "scope": "sp-list",
+    "require_date": true
+  },
+  {
+    "name": "机械工程学院（机器人工程学院）",
+    "url": "https://jxgcxy.zjxu.edu.cn/tzgg.htm",
+    "scope": "sp-list",
+    "require_date": true
+  },
+  {
+    "name": "信息科学与工程学院",
+    "url": "https://xxxy.zjxu.edu.cn/tzgg.htm",
+    "scope": "sp-list",
+    "require_date": true
+  },
+  {
+    "name": "人工智能学院",
+    "url": "https://aic.zjxu.edu.cn/index/TongZhiGongGao.htm",
+    "scope": "list",
+    "require_date": false
+  },
+  {
+    "name": "数据科学学院",
+    "url": "https://sjkxxy.zjxu.edu.cn/bksjy/jxxx.htm",
+    "scope": "",
+    "require_date": true,
+    "extra_paths": [
+      "index/xgzx.htm"
+    ]
+  },
+  {
+    "name": "医学院",
+    "url": "https://medicine.zjxu.edu.cn/tzgg.htm",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "设计学院",
+    "url": "https://sjxy.zjxu.edu.cn/",
+    "scope": "notice_left",
+    "require_date": true
+  },
+  {
+    "name": "生物与化学工程学院",
+    "url": "https://cbcse.zjxu.edu.cn/tzgg.htm",
+    "scope": "sp-list",
+    "require_date": true
+  },
+  {
+    "name": "材料与纺织工程学院",
+    "url": "https://cfxy.zjxu.edu.cn/",
+    "scope": "header_notice",
+    "require_date": true
+  },
+  {
+    "name": "建筑工程学院",
+    "url": "https://ccea.zjxu.edu.cn/tzgg.htm",
+    "scope": "",
+    "require_date": true,
+    "extra_paths": [
+      "jxgl/tzgs.htm",
+      "xsgz/gggs.htm"
+    ]
+  },
+  {
+    "name": "文法学院",
+    "url": "https://wfxy.zjxu.edu.cn/tzgg.htm",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "外国语学院",
+    "url": "https://cfs.zjxu.edu.cn/tzgg.htm",
+    "scope": "sp-list",
+    "require_date": true
+  },
+  {
+    "name": "平湖师范学院（教育学院）",
+    "url": "https://sfxy.zjxu.edu.cn/",
+    "scope": "notice_cen",
+    "require_date": true
+  },
+  {
+    "name": "省身学院、创新创业学院",
+    "url": "https://cy.zjxu.edu.cn/tzgg.htm",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "国际教育学院",
+    "url": "https://gjy.zjxu.edu.cn/tzgg.htm",
+    "scope": "sp-list",
+    "require_date": true
+  },
+  {
+    "name": "继续教育学院",
+    "url": "https://jdjxjy.mh.chaoxing.com/",
+    "scope": "",
+    "require_date": true
+  },
+  {
+    "name": "体育与军训部",
+    "url": "https://tyyjxb.zjxu.edu.cn/xzzx/tzgg.htm",
+    "scope": "sp-list",
+    "require_date": true,
+    "extra_paths": [
+      "tzcs/tctz.htm",
+      "tycg/cgtz.htm"
+    ]
+  }
+]

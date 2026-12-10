@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "嘉大课表本地导入助手",
+  "version": "1.0.0",
+  "description": "在嘉兴大学正方课表页面本地提取课程并导出 JSON，不读取密码，不上传数据。",
+  "content_scripts": [
+    {
+      "matches": [
+        "http://jwzx.zjxu.edu.cn/*",
+        "https://jwzx.zjxu.edu.cn/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

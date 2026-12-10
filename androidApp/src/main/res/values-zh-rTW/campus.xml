@@ -1,0 +1,6 @@
+<resources>
+    <string name="campus_page_loading">正在載入學校頁面 · %1$s</string>
+    <string name="campus_moving">正在移轉本機課表資料，原應用程式和記錄仍保留。</string>
+    <string name="academic_account_hint">%1$s教務帳號和密碼僅加密儲存在這台手機。登入失效時在本機辨識驗證碼並重新登入，無需電腦。%2$s</string>
+    <string name="personal_service_hint">優先使用 HTTPS。區域網路 HTTP 未加密，僅在可信網路使用。金鑰加密儲存在本機。更換網址請重新輸入金鑰，切換後保留已有課表。</string>
+</resources>

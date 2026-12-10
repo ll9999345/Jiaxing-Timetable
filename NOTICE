@@ -1,0 +1,12 @@
+课表 · 嘉兴大学 (Android)
+Based on ShiGuangSchedule, Copyright (C) 2025 XingHeYuZhuan.
+https://github.com/ShiGuangSchedule/shiguangschedule
+
+This distribution modifies the original timetable application. Changes include
+Jiaxing academic imports, campus navigation and icons, school notices, exams,
+grades, second-class activities, course monitoring, campus card shortcuts,
+widgets, Android integration and tests. The original authors do not endorse
+this derivative. See LICENSE and THIRD_PARTY_NOTICES.md.
+
+The school adapter includes work based on shiguang_warehouse.
+See licenses/warehouse-MIT.txt for its copyright and license.
